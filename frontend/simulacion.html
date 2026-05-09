@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulacion | Arquitecturas</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">AS</span> Simulador</a>
+      <nav class="nav" aria-label="Navegacion de simulacion">
+        <a href="./index.html">Landing</a>
+        <a href="../README.md">README</a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="section-inner">
+        <h1>Dashboard de simulacion</h1>
+        <p class="lead">
+          Ejecuta el mismo flujo de negocio y observa como cambia la traza cuando el sistema se modela como microservicios
+          o como arquitectura hexagonal con adaptadores intercambiables.
+        </p>
+      </section>
+
+      <div class="dashboard">
+        <aside class="control-panel">
+          <h2>Controles</h2>
+          <div class="control-group">
+            <label for="architecture">Arquitectura</label>
+            <select id="architecture">
+              <option value="microservicios">Microservicios</option>
+              <option value="hexagonal">Hexagonal</option>
+            </select>
+          </div>
+
+          <div class="control-group" id="microControls">
+            <label class="toggle">
+              <input type="checkbox" id="failPayment" />
+              Simular servicio de pagos caido
+            </label>
+          </div>
+
+          <div class="control-group" id="hexControls" hidden>
+            <label for="adapter">Adaptador de persistencia/pago</label>
+            <select id="adapter">
+              <option value="local">DB local en memoria</option>
+              <option value="remote">DB remota simulada</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="items">Items del pedido</label>
+            <input id="items" type="text" value="Libro Arquitectura, Licencia IDE" />
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="runSimulation">Ejecutar</button>
+            <button class="btn" id="loadStructure">Ver estructura hexagonal</button>
+          </div>
+        </aside>
+
+        <section class="result-panel">
+          <h2>Resultado</h2>
+          <p id="summary" class="lead">Aun no hay simulacion ejecutada.</p>
+          <div id="trace" class="trace"></div>
+          <h3>Respuesta JSON</h3>
+          <pre id="jsonOutput">{}</pre>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

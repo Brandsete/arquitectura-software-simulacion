@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arquitectura de Software | Microservicios vs Hexagonal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">AS</span> Arquitectura Software</div>
+      <nav class="nav" aria-label="Navegacion principal">
+        <a href="#proyecto">Proyecto</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#comparacion">Comparacion</a>
+        <a href="#uml">UML</a>
+        <a href="./simulacion.html">Simulacion</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Entrega academica end-to-end</p>
+        <h1>Microservicios vs Arquitectura Hexagonal</h1>
+        <p>
+          Investigacion, simulacion funcional, documentacion UML, calidad ISO 25010 y pipeline CI/CD
+          para explicar como una decision arquitectonica cambia la forma de construir, probar y evolucionar software.
+        </p>
+        <div class="actions">
+          <a class="btn dark" href="./simulacion.html">Abrir simulacion</a>
+          <a class="btn ghost" href="../INVESTIGACION.md">Ver investigacion</a>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section id="proyecto">
+        <div class="section-inner">
+          <h2>Que es el proyecto</h2>
+          <p class="lead">
+            El repositorio demuestra el mismo caso de negocio, crear un pedido y pagarlo, usando dos estilos:
+            microservicios con APIs separadas y arquitectura hexagonal con dominio protegido por puertos y adaptadores.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Objetivo de simulacion</h3>
+              <p>Visualizar comunicacion, latencia, fallos y separacion de responsabilidades con respuestas reales del backend.</p>
+            </article>
+            <article class="card">
+              <h3>Caso de negocio</h3>
+              <p>Usuarios crean pedidos y el sistema intenta aprobar el pago mediante un servicio o gateway intercambiable.</p>
+            </article>
+            <article class="card">
+              <h3>Entrega profesional</h3>
+              <p>Incluye README, investigacion, calidad, UML, pruebas unitarias y GitHub Actions para integracion continua.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="pipeline">
+        <div class="section-inner">
+          <h2>Pipeline end-to-end</h2>
+          <p class="lead">
+            El desarrollo sigue el flujo de una infografia de arquitectura: de historia de usuario a despliegue,
+            manteniendo trazabilidad entre requisitos, diseno, implementacion, seguridad, pruebas y documentacion.
+          </p>
+          <div class="pipeline">
+            <div class="step"><strong>Historia de usuario</strong><br />Como cliente quiero crear y pagar pedidos para completar una compra.</div>
+            <div class="step"><strong>Requerimientos</strong><br />APIs, latencia visible, fallo de pagos, cambio de adaptadores y UI responsive.</div>
+            <div class="step"><strong>UML</strong><br />Casos de uso, componentes, despliegue y secuencia documentados en Mermaid.</div>
+            <div class="step"><strong>Arquitectura</strong><br />Comparacion entre servicios independientes y nucleo de dominio desacoplado.</div>
+            <div class="step"><strong>UX/UI</strong><br />Dashboard con controles directos, trazas y resultados de la simulacion.</div>
+            <div class="step"><strong>MVP</strong><br />Backend Express, frontend estatico, endpoints y pruebas automatizadas.</div>
+            <div class="step"><strong>DevSecOps CI/CD</strong><br />GitHub Actions instala dependencias, ejecuta tests y prepara artefactos.</div>
+            <div class="step"><strong>Calidad</strong><br />Checklist ISO 25010 para mantenibilidad, seguridad, rendimiento y fiabilidad.</div>
+            <div class="step"><strong>Despliegue</strong><br />Backend local con Node.js y frontend servible desde Express o GitHub Pages.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparacion">
+        <div class="section-inner">
+          <h2>Comparacion directa</h2>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Criterio</th>
+                <th>Microservicios</th>
+                <th>Hexagonal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Unidad principal</td>
+                <td>Servicio desplegable con API propia.</td>
+                <td>Aplicacion organizada alrededor del dominio.</td>
+              </tr>
+              <tr>
+                <td>Escalabilidad</td>
+                <td>Alta por servicio independiente.</td>
+                <td>Depende del despliegue, pero facilita cambios internos.</td>
+              </tr>
+              <tr>
+                <td>Complejidad</td>
+                <td>Red, observabilidad, consistencia distribuida.</td>
+                <td>Disciplina de capas, puertos y adaptadores.</td>
+              </tr>
+              <tr>
+                <td>Pruebas</td>
+                <td>Requiere contratos e integracion entre servicios.</td>
+                <td>Dominio y casos de uso faciles de probar con mocks.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="uml">
+        <div class="section-inner">
+          <h2>Diagramas y flujo</h2>
+          <p class="lead">Los archivos completos estan en la carpeta <strong>docs</strong>. Este resumen muestra el flujo principal de crear pedido y pagar.</p>
+          <pre class="diagram">sequenceDiagram
+  actor Cliente
+  participant UI as Frontend
+  participant API as Backend Express
+  participant Pedidos
+  participant Pagos
+  Cliente->>UI: Ejecutar simulacion
+  UI->>API: POST /api/microservicios/simular
+  API->>Pedidos: Crear pedido
+  Pedidos-->>API: Pedido creado
+  API->>Pagos: Solicitar pago
+  Pagos-->>API: Aprobado o error
+  API-->>UI: Traza con latencias</pre>
+          <div class="actions">
+            <a class="btn primary" href="./simulacion.html">Ejecutar dashboard</a>
+            <a class="btn" href="../docs/componentes.md">Ver componentes</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Proyecto academico de Arquitectura de Software. Licencia MIT.
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "arquitectura-software-simulacion",
+  "version": "1.0.0",
+  "description": "Simulacion academica comparativa entre arquitectura de microservicios y arquitectura hexagonal.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "jest --runInBand",
+    "check": "node scripts/check-project.js"
+  },
+  "keywords": [
+    "arquitectura-software",
+    "microservicios",
+    "hexagonal",
+    "ports-and-adapters"
+  ],
+  "author": "Entrega academica",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "supertest": "^6.3.4"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/backend/**/*.test.js"
+    ]
+  }
+}
